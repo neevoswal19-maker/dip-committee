@@ -603,7 +603,12 @@ Both are POST requests with the headers `Accept: application/vnd.github+json`,
 `Authorization: Bearer <token>`, `X-GitHub-Api-Version: 2022-11-28` and
 `Content-Type: application/json`. The token is a fine-grained PAT scoped to
 `dip-committee` with **Actions: Read and write** only. It lives only in
-cron-job.org and has an expiry date.
+cron-job.org and has an expiry date: the current one, named `cron-job.org
+dispatch`, expires on **2027-12-25**. The first token (made 2026-09-24) expired
+on 2026-12-23 at about 02:20 UTC. All three jobs then answered 401, and
+cron-job.org disabled Telegram inbox after 26 failures, leaving GitHub's late
+backup schedules (inbox every 4-7 hours, morning scan around 13:25 IST,
+intraday around 16:25 IST). It was replaced on 2026-12-25.
 
 - **Symptom of an expired token:** cron-job.org emails a failure, and the
   morning summary arrives late or not at all, since GitHub's own schedule is
